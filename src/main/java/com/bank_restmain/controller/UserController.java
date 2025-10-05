@@ -16,6 +16,13 @@ import org.springframework.web.bind.annotation.*;
 public class UserController extends AbstractController<UserDto, User, UserRequest> {
     private final UserService userService;
 
+    /**
+     * REST-контроллер для работы с пользователями.
+     * <p>
+     * Расширяет {@link AbstractController} и предоставляет эндпоинты для:
+     * получения пользователя по email и удаления пользователя по email.
+     */
+
     @Autowired
     public UserController(UserService userService) {
         super(userService);

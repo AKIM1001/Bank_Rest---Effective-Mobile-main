@@ -1,24 +1,23 @@
 package com.bank_restmain.service;
 
-
-import com.bank_restmain.dto.UserDto;
-import com.bank_restmain.entity.User;
-import com.bank_restmain.entity.enums.Role;
 import com.bank_restmain.exception.EntityNotFoundException;
 import com.bank_restmain.mapper.MapperContract;
-import com.bank_restmain.repository.jpa.UserJpaRepository;
 import com.bank_restmain.repository.redis.RedisRepository;
 import lombok.Getter;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.security.access.AccessDeniedException;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
-
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.List;
 import java.util.Objects;
-import java.util.Optional;
+
+/**
+ * Абстрактный базовый сервис для работы с сущностями.
+ * Реализует интерфейс {@link ServiceContract} и предоставляет базовые CRUD-операции
+ * с использованием JPA репозитория и Redis кэша.
+ * @param <D> тип DTO
+ * @param <T> тип сущности
+ * @param <R> тип объекта запроса
+ */
 
 @Getter
 public abstract class AbstractService<D, T, R> implements ServiceContract<D, T, R> {

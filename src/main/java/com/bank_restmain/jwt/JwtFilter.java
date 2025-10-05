@@ -15,6 +15,12 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 
+
+/**
+ * Фильтр JWT для проверки токена в каждом HTTP-запросе.
+ * Извлекает токен из заголовка Authorization, валидирует его с помощью {@link JwtService} и
+ */
+
 @Component
 @RequiredArgsConstructor
 public class JwtFilter extends OncePerRequestFilter {

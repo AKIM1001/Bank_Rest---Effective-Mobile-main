@@ -18,6 +18,11 @@ import java.util.Date;
 @Service
 public class JwtService {
 
+    /**
+     * Сервис для работы с JWT-токенами.
+     * Генерация access и refresh токенов, валидация токенов и извлечение email из токена.
+     */
+
     private static final Logger LOGGER = LogManager.getLogger(JwtService.class);
 
     @Value("${jwt.secret}")

@@ -1,23 +1,24 @@
-<?xml version="1.0" encoding="UTF-8"?>
 <databaseChangeLog
         xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
-        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.17.xsd">
+        xsi:schemaLocation="
+      http://www.liquibase.org/xml/ns/dbchangelog
+      http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.15.xsd">
 
-    <changeSet id="1" author="AKIM1001">
+    <changeSet id="1" author="developer">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="users"/>
+            </not>
+        </preConditions>
+
+        <!-- таблица для создания пользователей (не знаю что тут еще писать, тк бд уже есть) -->
         <createTable tableName="users">
             <column name="id" type="BIGINT" autoIncrement="true">
                 <constraints primaryKey="true"/>
             </column>
-            <column name="username" type="VARCHAR(15)">
-                <constraints nullable="false"/>
-            </column>
-            <column name="email" type="VARCHAR(31)"/>
-            <column name="created_at" type="TIMESTAMP" defaultValueComputed="CURRENT_TIMESTAMP"/>
+            <column name="username" type="VARCHAR(15)"/>
         </createTable>
     </changeSet>
-    <!-- Я знаю, что код создает одну базу users, но т.к через JPA уже создаются
-     все нужные базы то смысла здесь что-то писать нет. Этот код написан ну чисто по приколу !-->
 
- </databaseChangeLog>
+</databaseChangeLog>

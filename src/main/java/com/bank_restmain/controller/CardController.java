@@ -19,6 +19,15 @@ import java.util.List;
 public class CardController extends AbstractController<CardDto, Card, CardRequest> {
     private final CardService cardService;
 
+    /**
+     * REST-контроллер для работы с банковскими картами.
+     * <p>
+     * Расширяет {@link AbstractController} и предоставляет эндпоинты для:
+     * получения карт по номеру, пользователю или email,
+     * удаления карт, а также изменения статуса карты.
+     * </p>
+     */
+
     @Autowired
     public CardController(CardJpaRepository cardJpaRepository,
                           CardRedisRepository cardRedisRepository,

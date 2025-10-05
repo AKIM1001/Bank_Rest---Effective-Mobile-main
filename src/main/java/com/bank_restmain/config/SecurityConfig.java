@@ -23,6 +23,13 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 public class SecurityConfig {
     private static final String ADMIN_ROLE_NAME = Role.ADMIN.name();
 
+    /**
+     * Конфигурационный класс безопасности Spring Security.
+     * <p>
+     * Настраивает фильтры безопасности, политику сессий, правила доступа к эндпоинтам
+     * и компоненты для аутентификации и шифрования паролей.
+     * </p>
+     */
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http,
                                                    AuthenticationManager authenticationManager) throws Exception {

@@ -14,6 +14,10 @@ public abstract class AbstractController<D, T, R> implements Controller<D, T, R>
         this.service = service;
     }
 
+/**
+ * Абстрактный базовый контроллер для REST API.
+ * Определяет стандартные CRUD-эндпоинты для работы с сущностями через сервисный слой.
+ **/
     @PostMapping("/save")
     @Override
     public void save(@RequestBody R r) throws InvocationTargetException,

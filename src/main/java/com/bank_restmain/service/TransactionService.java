@@ -25,6 +25,13 @@ public class TransactionService extends AbstractService<TransactionDto, Transact
     private CardJpaRepository cardJpaRepository;
     private TransactionMapper transactionMapper;
 
+    /**
+     * Сервис для работы с транзакциями.
+     * Расширяет {@link AbstractService} и предоставляет методы для:
+     * поиска транзакций по пользователю, удаления транзакций,
+     * депозитов, снятия, оплат и переводов средств.
+     */
+
     @Autowired
     public TransactionService(TransactionJpaRepository transactionJpaRepository,
                               TransactionRedisRepository transactionRedisRepository,

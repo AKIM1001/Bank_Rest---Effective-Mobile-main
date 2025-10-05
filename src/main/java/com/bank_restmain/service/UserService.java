@@ -7,7 +7,6 @@ import com.bank_restmain.mapper.UserMapper;
 import com.bank_restmain.repository.jpa.UserJpaRepository;
 import com.bank_restmain.repository.redis.UserRedisRepository;
 import com.bank_restmain.request.UserRequest;
-import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -17,6 +16,12 @@ public class UserService extends AbstractService<UserDto, User, UserRequest> {
     private UserJpaRepository userJpaRepository;
     private UserRedisRepository userRedisRepository;
     private UserMapper userMapper;
+
+    /**
+     * Сервис для работы с пользователями.
+     * Расширяет {@link AbstractService} и предоставляет методы для:
+     * поиска пользователя по email и удаления пользователя по email.
+     */
 
     @Autowired
     public UserService(UserJpaRepository userJpaRepository,

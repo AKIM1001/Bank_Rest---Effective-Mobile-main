@@ -5,11 +5,8 @@ import com.bank_restmain.entity.Card;
 import com.bank_restmain.entity.enums.Status;
 import com.bank_restmain.exception.EntityNotFoundException;
 import com.bank_restmain.mapper.CardMapper;
-import com.bank_restmain.mapper.MapperContract;
 import com.bank_restmain.repository.jpa.CardJpaRepository;
-import com.bank_restmain.repository.jpa.UserJpaRepository;
 import com.bank_restmain.repository.redis.CardRedisRepository;
-import com.bank_restmain.repository.redis.UserRedisRepository;
 import com.bank_restmain.request.CardRequest;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,6 +14,14 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.stream.Collectors;
+
+/**
+ * Сервис для работы с банковскими картами.
+ * <p>
+ * Расширяет {@link AbstractService} и предоставляет методы для:
+ * поиска карт по пользователю или email, поиска по полному номеру карты,
+ * удаления карт и переключения статуса карты.
+ */
 
 @Service
 public class CardService extends AbstractService<CardDto, Card, CardRequest> {

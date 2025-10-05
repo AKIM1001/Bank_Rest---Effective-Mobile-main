@@ -1,14 +1,9 @@
 package com.bank_restmain.controller;
 
-import com.bank_restmain.dto.CardDto;
 import com.bank_restmain.dto.TransactionDto;
 import com.bank_restmain.entity.Transaction;
 import com.bank_restmain.exception.EntityNotFoundException;
-import com.bank_restmain.repository.jpa.CardJpaRepository;
-import com.bank_restmain.repository.jpa.TransactionJpaRepository;
-import com.bank_restmain.repository.redis.TransactionRedisRepository;
 import com.bank_restmain.request.TransactionRequest;
-import com.bank_restmain.service.CardService;
 import com.bank_restmain.service.TransactionService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -21,6 +16,14 @@ import java.util.List;
 @RequestMapping("/api/v1/transaction")
 public class TransactionController extends AbstractController<TransactionDto, Transaction, TransactionRequest> {
     private final TransactionService transactionService;
+
+    /**
+     * REST-контроллер для работы с транзакциями.
+     * <p>
+     * Расширяет {@link AbstractController} и предоставляет эндпоинты для:
+     * получения транзакций по пользователю, удаления транзакций,
+     * а также выполнения операций депозита, снятия, оплаты и перевода средств.
+     */
 
     @Autowired
     public TransactionController(

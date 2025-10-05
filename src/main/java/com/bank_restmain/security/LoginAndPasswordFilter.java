@@ -17,6 +17,12 @@ import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 
 import java.io.IOException;
 
+/**
+ * Фильтр для обработки логина пользователя через username и password.
+ * Выполняет аутентификацию на пути "/login" методом POST, устанавливает контекст безопасности
+ * в случае успешной аутентификации и возвращает соответствующий HTTP-статус при ошибке.
+ */
+
 public class LoginAndPasswordFilter extends AbstractAuthenticationProcessingFilter {
     public LoginAndPasswordFilter(AuthenticationManager authenticationManager) {
         super(new AntPathRequestMatcher("/login", "POST"));

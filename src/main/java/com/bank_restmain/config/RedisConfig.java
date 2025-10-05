@@ -11,6 +11,13 @@ import org.springframework.data.redis.serializer.StringRedisSerializer;
 @Configuration
 public class RedisConfig {
 
+    /**
+     * Конфигурационный класс для настройки Redis.
+     * <p>
+     * Этот класс создает бин {@link RedisTemplate}, который используется для взаимодействия с Redis.
+     * Настройки сериализации позволяют корректно сохранять и извлекать объекты из Redis в формате JSON.
+     * </p>
+     */
     @Bean
     public RedisTemplate<String, Object> redisTemplate(RedisConnectionFactory redisConnectionFactory) {
         RedisTemplate<String, Object> template = new RedisTemplate<>();
