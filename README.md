@@ -16,9 +16,3 @@
     ✅Настроена безопасность с помощью Spring Security
 
     ✅Покрыл тестами
-
-### Мои контакты
-
-    Телефон: +79782074265
-    Telegram: https://t.me/AkimChilmay - предпочитаемый способ связи
-    Email: akimba94@gmail.com

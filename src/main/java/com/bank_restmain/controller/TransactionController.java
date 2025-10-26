@@ -11,10 +11,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
 @RestController
 @RequestMapping("/api/v1/transaction")
 public class TransactionController extends AbstractController<TransactionDto, Transaction, TransactionRequest> {
+
     private final TransactionService transactionService;
 
     /**
@@ -23,84 +23,81 @@ public class TransactionController extends AbstractController<TransactionDto, Tr
      * Расширяет {@link AbstractController} и предоставляет эндпоинты для:
      * получения транзакций по пользователю, удаления транзакций,
      * а также выполнения операций депозита, снятия, оплаты и перевода средств.
+     * </p>
      */
-
     @Autowired
-    public TransactionController(
-                                 TransactionService transactionService) {
+    public TransactionController(TransactionService transactionService) {
         super(transactionService);
         this.transactionService = transactionService;
     }
 
-    @GetMapping("/find/{userId}")
-    public ResponseEntity<?> getTransactionByUserId(@PathVariable long userId) {
+    @GetMapping("/find/by-user-id/{userId}")
+    public ResponseEntity<List<TransactionDto>> getTransactionsByUserId(@PathVariable long userId) {
         try {
-            List<TransactionDto> transaction = transactionService.findByUserId(userId);
-            if (transaction.isEmpty()) {
-                return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                        .body("No transactions found for userId: " + userId);
+            List<TransactionDto> transactions = transactionService.findByUserId(userId);
+            if (transactions.isEmpty()) {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
             }
-            return ResponseEntity.ok(transaction);
+            return ResponseEntity.ok(transactions);
         } catch (EntityNotFoundException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body("User not found or no transactions available for userId: " + userId);
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body("Error retrieving transactions");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
     }
 
-    @GetMapping("/find/{userEmail}")
-    public ResponseEntity<?> getTransactionByUserEmail(@PathVariable String userEmail) {
+    @GetMapping("/find/by-user-email/{userEmail}")
+    public ResponseEntity<List<TransactionDto>> getTransactionsByUserEmail(@PathVariable String userEmail) {
         try {
-            List<TransactionDto> transaction = transactionService.findByUserEmail(userEmail);
-            if (transaction.isEmpty()) {
-                return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                        .body("No transactions found for userEmail: " + userEmail);
+            List<TransactionDto> transactions = transactionService.findByUserEmail(userEmail);
+            if (transactions.isEmpty()) {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
             }
-            return ResponseEntity.ok(transaction);
+            return ResponseEntity.ok(transactions);
         } catch (EntityNotFoundException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body("User not found or no transactions available for userEmail: " + userEmail);
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body("Error retrieving transactions");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
     }
 
-    @DeleteMapping("/delete/{userId}")
-    public ResponseEntity<String> deleteTransactionByUserId(@PathVariable long userId) {
+    @DeleteMapping("/delete/by-user-id/{userId}")
+    public ResponseEntity<String> deleteTransactionsByUserId(@PathVariable long userId) {
         try {
             transactionService.deleteTransactionByUserId(userId);
-            return ResponseEntity.ok("Transaction deleted successfully");
+            return ResponseEntity.ok("Transactions deleted successfully");
         } catch (EntityNotFoundException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Transaction not found for userId: " + userId);
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error deleting transaction");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body("No transactions found for userId: " + userId);
         }
     }
+
     @PostMapping("/{cardNumber}/deposit")
-    public ResponseEntity<?> deposit(@PathVariable String cardNumber,
-                                     @RequestBody TransactionRequest request) {
-        return ResponseEntity.ok(transactionService.deposit(cardNumber, request));
+    public ResponseEntity<TransactionDto> deposit(
+            @PathVariable String cardNumber,
+            @RequestBody TransactionRequest request) {
+        TransactionDto transaction = transactionService.deposit(cardNumber, request);
+        return ResponseEntity.ok(transaction);
     }
 
     @PostMapping("/{cardNumber}/withdraw")
-    public ResponseEntity<?> withdraw(@PathVariable String cardNumber,
-                                      @RequestBody TransactionRequest request) {
-        return ResponseEntity.ok(transactionService.withdraw(cardNumber, request));
+    public ResponseEntity<TransactionDto> withdraw(
+            @PathVariable String cardNumber,
+            @RequestBody TransactionRequest request) {
+        TransactionDto transaction = transactionService.withdraw(cardNumber, request);
+        return ResponseEntity.ok(transaction);
     }
 
     @PostMapping("/{cardNumber}/payment")
-    public ResponseEntity<?> payment(@PathVariable String cardNumber,
-                                     @RequestBody TransactionRequest request) {
-        return ResponseEntity.ok(transactionService.payment(cardNumber, request));
+    public ResponseEntity<TransactionDto> payment(
+            @PathVariable String cardNumber,
+            @RequestBody TransactionRequest request) {
+        TransactionDto transaction = transactionService.payment(cardNumber, request);
+        return ResponseEntity.ok(transaction);
     }
 
     @PostMapping("/{fromCardNumber}/transfer/{toCardNumber}")
-    public ResponseEntity<?> transfer(@PathVariable String fromCardNumber,
-                                      @PathVariable String toCardNumber,
-                                      @RequestBody TransactionRequest request) {
-        return ResponseEntity.ok(transactionService.transfer(fromCardNumber, toCardNumber, request));
+    public ResponseEntity<TransactionDto> transfer(
+            @PathVariable String fromCardNumber,
+            @PathVariable String toCardNumber,
+            @RequestBody TransactionRequest request) {
+        TransactionDto transaction = transactionService.transfer(fromCardNumber, toCardNumber, request);
+        return ResponseEntity.ok(transaction);
     }
 }

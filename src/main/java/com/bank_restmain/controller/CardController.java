@@ -13,10 +13,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
 @RestController
 @RequestMapping("/api/v1/card")
 public class CardController extends AbstractController<CardDto, Card, CardRequest> {
+
     private final CardService cardService;
 
     /**
@@ -27,83 +27,70 @@ public class CardController extends AbstractController<CardDto, Card, CardReques
      * удаления карт, а также изменения статуса карты.
      * </p>
      */
-
     @Autowired
     public CardController(CardJpaRepository cardJpaRepository,
                           CardRedisRepository cardRedisRepository,
                           CardService cardService) {
-
         super(cardService);
         this.cardService = cardService;
     }
 
-    @GetMapping("/find/{fullCardName}")
-    public ResponseEntity<CardDto> findById(@PathVariable String fullCardName) throws EntityNotFoundException {
-        CardDto cardDto = cardService.findByFullCardNumber(fullCardName);
+    @GetMapping("/find/by-number/{fullCardNumber}")
+    public ResponseEntity<CardDto> findByFullCardNumber(@PathVariable String fullCardNumber)
+            throws EntityNotFoundException {
+        CardDto cardDto = cardService.findByFullCardNumber(fullCardNumber);
         return ResponseEntity.ok(cardDto);
     }
 
-    @GetMapping("/find/{userId}")
-    public ResponseEntity<?> getCardByUserId(@PathVariable long userId) {
+    @GetMapping("/find/by-user-id/{userId}")
+    public ResponseEntity<List<CardDto>> getCardsByUserId(@PathVariable long userId) {
         try {
-            List<CardDto> card = cardService.findByUserId(userId);
-            if (card.isEmpty()) {
-                return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                        .body("No cards found for userId: " + userId);
+            List<CardDto> cards = cardService.findByUserId(userId);
+            if (cards.isEmpty()) {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
             }
-            return ResponseEntity.ok(card);
+            return ResponseEntity.ok(cards);
         } catch (EntityNotFoundException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body("User not found or no cards available for userId: " + userId);
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body("Error retrieving cards");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
     }
 
-    @GetMapping("/find/{userEmail}")
-    public ResponseEntity<?> getCardByUserEmail(@PathVariable String  userEmail) {
+    @GetMapping("/find/by-user-email/{userEmail}")
+    public ResponseEntity<List<CardDto>> getCardsByUserEmail(@PathVariable String userEmail) {
         try {
-            List<CardDto> card = cardService.findByUserEmail(userEmail);
-            if (card.isEmpty()) {
-                return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                        .body("No cards found for userEmail: " + userEmail);
+            List<CardDto> cards = cardService.findByUserEmail(userEmail);
+            if (cards.isEmpty()) {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
             }
-            return ResponseEntity.ok(card);
+            return ResponseEntity.ok(cards);
         } catch (EntityNotFoundException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body("User not found or no cards available for userEmail: " + userEmail);
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body("Error retrieving cards");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
         }
     }
 
-    @DeleteMapping("/delete/{userId}")
+    @DeleteMapping("/delete/by-user-id/{userId}")
     public ResponseEntity<String> deleteCardByUserId(@PathVariable long userId) {
         try {
             cardService.deleteCardByUserId(userId);
             return ResponseEntity.ok("Card deleted successfully");
         } catch (EntityNotFoundException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Card not found for userId: " + userId);
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error deleting card");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body("Card not found for userId: " + userId);
         }
     }
 
-    @DeleteMapping("/delete/{userEmail}")
+    @DeleteMapping("/delete/by-user-email/{userEmail}")
     public ResponseEntity<String> deleteCardByUserEmail(@PathVariable String userEmail) {
         try {
             cardService.deleteCardByUserEmail(userEmail);
             return ResponseEntity.ok("Card deleted successfully");
         } catch (EntityNotFoundException e) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Card not found for userEmail: " + userEmail);
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error deleting card");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body("Card not found for userEmail: " + userEmail);
         }
     }
 
-    @PutMapping("/toggle-status")
+    @PutMapping("/toggle-status/{fullCardNumber}")
     public ResponseEntity<CardDto> toggleCardStatus(@PathVariable String fullCardNumber) {
         CardDto updatedCard = cardService.toggleCardStatus(fullCardNumber);
         return ResponseEntity.ok(updatedCard);
